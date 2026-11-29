@@ -187,8 +187,8 @@
   <form class="form" id="pForm" novalidate>
     <label>Company or shop name<input id="pCo" required autocomplete="organization"><span class="err" id="epCo"></span></label>
     <label>Contact person<input id="pName" required autocomplete="name"><span class="err" id="epName"></span></label>
-    <label>Mobile<input id="pPhone" inputmode="tel" required placeholder="5XXXXXXX"><span class="err" id="epPhone"></span></label>
-    <label>Email (optional)<input id="pMail" type="email" placeholder="name@example.com"><span class="err" id="epMail"></span></label>
+    <label>Mobile<input id="pPhone" inputmode="tel" autocomplete="tel-national" required placeholder="5XXXXXXX"><span class="err" id="epPhone"></span></label>
+    <label>Email (optional)<input id="pMail" type="email" autocomplete="email" placeholder="name@example.com"><span class="err" id="epMail"></span></label>
     <label>Field<select id="pCat"><option value="">Choose a category…</option></select><span class="err" id="epCat"></span></label>
     <label>Commercial registration no.<input id="pCr" inputmode="numeric"></label>
     <label>Coverage and delivery areas<input id="pArea" placeholder="Example: Doha, Al Rayyan, Lusail"></label>
