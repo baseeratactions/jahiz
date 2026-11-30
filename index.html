@@ -187,8 +187,8 @@
   <form class="form" id="pForm" novalidate>
     <label>اسم الشركة أو المتجر<input id="pCo" required autocomplete="organization"><span class="err" id="epCo"></span></label>
     <label>اسم المسؤول<input id="pName" required autocomplete="name"><span class="err" id="epName"></span></label>
-    <label>رقم الجوال<input id="pPhone" inputmode="tel" required dir="ltr" placeholder="5XXXXXXX"><span class="err" id="epPhone"></span></label>
-    <label>البريد الإلكتروني (اختياري)<input id="pMail" type="email" dir="ltr" placeholder="name@example.com"><span class="err" id="epMail"></span></label>
+    <label>رقم الجوال<input id="pPhone" inputmode="tel" autocomplete="tel-national" required dir="ltr" placeholder="5XXXXXXX"><span class="err" id="epPhone"></span></label>
+    <label>البريد الإلكتروني (اختياري)<input id="pMail" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com"><span class="err" id="epMail"></span></label>
     <label>مجال العمل<select id="pCat"><option value="">اختر القسم…</option></select><span class="err" id="epCat"></span></label>
     <label>رقم السجل التجاري<input id="pCr" dir="ltr" inputmode="numeric"></label>
     <label>مناطق التغطية والتوصيل<input id="pArea" placeholder="مثال: الدوحة، الريان، لوسيل"></label>
