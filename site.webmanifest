@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "جاهز",
   "short_name": "جاهز",
   "description": "سوقك على مواقع التواصل: مواد غذائية ومستلزمات وخدمات من شركات معتمدة، يوصلها لك شريك موثوق.",
@@ -10,14 +11,80 @@
   "background_color": "#f7f6f2",
   "theme_color": "#6d28d9",
   "icons": [
-    {"src": "assets/icon-192.png?v=3", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "assets/icon-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "assets/icon-maskable-192.png?v=1", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
-    {"src": "assets/icon-maskable-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "assets/icon-192.png?v=3",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png?v=3",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-192.png?v=1",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-maskable-512.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name": "حسابي", "url": "./portal.html"},
-    {"name": "سلّة الطلب", "url": "./#order"},
-    {"name": "انضم كشريك", "url": "./#partners"}
+    {
+      "name": "حسابي",
+      "url": "./portal.html",
+      "icons": [
+        {
+          "src": "assets/icon-192.png?v=3",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "سلّة الطلب",
+      "url": "./#order",
+      "icons": [
+        {
+          "src": "assets/icon-192.png?v=3",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "انضم كشريك",
+      "url": "./#partners",
+      "icons": [
+        {
+          "src": "assets/icon-192.png?v=3",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screen-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "الصفحة الرئيسية لجاهز على الجوال: البحث والأقسام وخطوات الطلب"
+    },
+    {
+      "src": "assets/screen-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "الصفحة الرئيسية لجاهز على الكمبيوتر: البحث والأقسام وخطوات الطلب"
+    }
   ]
 }
