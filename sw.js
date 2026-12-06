@@ -1,7 +1,7 @@
 // جاهز: عامل الخدمة لتطبيق الكمبيوتر والجوال.
 // الشبكة أولاً دائماً؛ النسخة المحفوظة تُستخدم فقط عند انقطاع الإنترنت. لا يخزّن أي طلب إلى الخادم ولا بيانات العملاء،
 // يخدم صفحات جاهز وحدها، ولا يمسّ أي موقع آخر.
-const CACHE = 'jahiz-v20261206a';
+const CACHE = 'jahiz-v20261206b';
 const CORE = ['./', 'index.html', 'portal.html', 'login.html', 'about.html', 'privacy.html', 'legal.html', 'standards.html', '404.html',
   'en/index.html', 'en/portal.html', 'en/login.html', 'en/about.html', 'en/privacy.html', 'en/legal.html', 'en/standards.html',
   'assets/config.js', 'assets/contact.js', 'assets/lang.js', 'assets/who.js', 'assets/sv.js', 'assets/today.js',

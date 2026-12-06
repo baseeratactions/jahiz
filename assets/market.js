@@ -28,6 +28,8 @@ const T={
   sending:L('جارٍ إرسال طلبك…','Sending your order…'),
   sentOk:(id,m)=>L(`شكراً لك، وصلنا طلبك ورقمه <b>${esc(id)}</b>.${m?' أرسلنا لك تأكيداً على بريدك.':''} سيتواصل معك فريق جاهز لتأكيد السعر النهائي وموعد التوصيل، ثم نحوّل الطلب إلى الشريك المعتمد المنفّذ ونتابعه حتى يصلك.`,`Thank you, we received your order <b>${esc(id)}</b>.${m?' We emailed you a confirmation.':''} The Jahiz team will contact you to confirm the final price and delivery time, then forward the order to the accredited partner and follow it until it reaches you.`),
   sentFail:L('تعذّر إرسال الطلب عبر الموقع الآن. أرسله على واتساب من الزر أدناه وسنكمل معك فوراً.','We could not send the order online right now. Send it on WhatsApp with the button below.'),
+  sentFailKeep:L('تعذّر إرسال طلبك الآن بسبب الاتصال، وبياناتك محفوظة كما هي على هذا الجهاز. اضغط «أعد المحاولة» بعد لحظات، وسنعيد الإرسال تلقائياً عند عودة الإنترنت.','We could not send your request right now because of the connection. Your details are kept on this device. Press “Try again” in a moment; we will also resend automatically when the internet is back.'),
+  offline:L('الإرسال عبر الموقع غير متاح مؤقتاً، وبياناتك محفوظة على هذا الجهاز. اضغط «أعد المحاولة» بعد قليل.','Sending through the website is briefly unavailable. Your details are kept on this device. Press “Try again” shortly.'),
   pOk:id=>L(`شكراً لك، وصلنا طلب انضمامك برقم <b>${esc(id)}</b>. سيتواصل معك فريق الشراكات لمراجعة الاعتماد والاتفاق على نسبة العمولة.`,`Thank you, we received your application <b>${esc(id)}</b>. Our partnerships team will contact you to review accreditation and agree the commission.`),
   orderHead:L('السلام عليكم، أرغب في طلب من جاهز:','Hello, I would like to order from Jahiz:'),
   partnerHead:L('السلام عليكم، أرغب في الانضمام إلى جاهز كشريك معتمد.','Hello, I would like to join Jahiz as an accredited partner.'),
@@ -78,6 +80,21 @@ const saveFavs=()=>{try{localStorage.setItem(FKEY,JSON.stringify(favs))}catch(e)
 const favBtn=s=>{const on=favs.includes(s.c);return `<button type="button" class="fav${on?' on':''}" data-fav="${s.c}" aria-pressed="${on}" aria-label="${esc((on?L('إزالة من المفضلة: ','Remove from favourites: '):L('أضف إلى المفضلة: ','Add to favourites: '))+s.n)}" title="${on?L('في المفضلة','In favourites'):L('أضف إلى المفضلة','Add to favourites')}">${on?'★':'☆'}</button>`};
 function favsHTML(){const list=favs.map(c=>byCode[c]).filter(Boolean);if(!list.length)return '';const avail=list.filter(s=>!(s.d&&s.d.st==='out')&&s.p>0);
   return `<section class="favs" aria-labelledby="favH"><div class="kindh"><h3 id="favH">★ ${L('مفضلتي','My favourites')}</h3><span class="mute">${list.length} ${L('صنف','items')}</span>${avail.length?`<button type="button" class="btn sm" data-favall>${L('أضف الكل إلى السلة','Add all to basket')}</button>`:''}</div>${block(list)}</section>`}
+// today's picks: a daily shelf of priced, in-stock items that have a picture; everyone sees the same picks on the same Doha day
+function picksList(){const pool=all.filter(s=>!s.bk&&s.d&&s.d.img&&s.p>0&&s.d.st!=='out');if(!pool.length)return [];
+  const day=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Qatar'});let h=7;for(const ch of day)h=(h*31+ch.charCodeAt(0))>>>0;
+  const rnd=()=>{h=(Math.imul(h,1103515245)+12345)>>>0;return h/4294967296};const a=pool.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  // one item per product family, and at most 2 per category while others are available
+  const seen=new Set(),per={},out=[];
+  for(const cap of [2,99])for(const s of a){if(out.length>=10)break;const f=s.d.fam||s.c,k=s.cat.code;if(seen.has(f)||(per[k]||0)>=cap)continue;seen.add(f);per[k]=(per[k]||0)+1;out.push(s)}
+  return out}
+function pickCard(s){const q=cart.get(s.c)||0,sp=specs(s.d).slice(0,2);
+  return `<article class="pick" data-c="${s.c}"><a class="pimg" href="#cat=${s.cat.code}" aria-label="${esc(catName(s.cat))}"><img src="${esc(imgSrc(s.d.img))}" alt="${esc(s.n)}" loading="lazy" width="120" height="120"></a>
+   <b>${esc(s.n)}</b>${sp.length?`<span class="spec">${sp.map(esc).join(' · ')}</span>`:''}
+   <div class="pp"><span class="price"><span class="num">${fmt(s.p)}</span> <small>${CUR}</small></span>${q?qtyHTML(s,q):`<button type="button" class="add" data-add="${s.c}" aria-label="${esc(T.add+' '+s.n)}">${T.add}</button>`}</div></article>`}
+function picksHTML(){const list=picksList();if(list.length<4)return '';
+  return `<section class="picks" aria-labelledby="pkH"><div class="kindh"><h3 id="pkH">${L('مختارات اليوم','Today’s picks')}</h3><span class="mute">${L('تتجدد كل يوم، من موردينا المعتمدين','Refreshed daily, from our accredited suppliers')}</span></div><div class="prail">${list.map(pickCard).join('')}</div></section>`}
 function itemCard(s){const q=cart.get(s.c)||0,d=s.d||{},out=d.st==='out',sp=specs(d);
   return `<div class="item${out?' out':''}${d.feat?' feat':''}" data-c="${s.c}">${d.img?`<img class="ph" src="${esc(imgSrc(d.img))}" alt="${esc(s.n)}" loading="lazy" width="72" height="72">`:''}<div class="t"><b>${esc(s.n)}</b>${sp.length?`<span class="spec">${sp.map(esc).join(' · ')}</span>`:''}${d.sup?`<span class="sup">${L('المورد: ','Supplier: ')}${esc(supOf(d))}</span>`:''}<small>${esc(s.gn||catName(s.cat))} · <span class="code">${s.c}</span></small></div>
    <div class="p">${favBtn(s)}${priceHTML(s)}${out?`<span class="oos">${L('غير متوفر حالياً','Out of stock')}</span>`:q?qtyHTML(s,q):`<button type="button" class="add" data-add="${s.c}" aria-label="${esc(T.add+' '+s.n)}">${T.add}</button>`}</div></div>`}
@@ -110,7 +127,9 @@ function render(){const box=$('catalog');if(!box)return;const q=($('sq').value||
   if(open){const c=M.CATS.find(x=>x.code===open);
     box.innerHTML=`<div class="catv"><a class="btn sm ghost" href="#shop" style="align-self:flex-start">${T.back}</a><div class="cathead"><span class="ic" aria-hidden="true">${c.icon}</span><div><h3>${esc(catName(c))}</h3><p class="lead">${esc(EN?c.about_en:c.about_ar)}</p></div></div>
       ${catBody(c)}<p class="note">${T.estNote}</p></div>`;return}
-  box.innerHTML=(kind==='all'?favsHTML():'')+kinds.filter(k=>kind==='all'||kind===k).map(k=>`<div class="kindh"><h3>${esc(EN?M.KINDS[k].en:M.KINDS[k].ar)}</h3><span class="mute">${M.CATS.filter(c=>c.kind===k).length} ${L('أقسام','categories')}</span></div><div class="cats">${M.CATS.filter(c=>c.kind===k).map(catTile).join('')}</div>`).join('')}
+  const rail=box.querySelector('.prail'),sl=rail?rail.scrollLeft:0;
+  box.innerHTML=(kind==='all'?favsHTML()+picksHTML():'')+kinds.filter(k=>kind==='all'||kind===k).map(k=>`<div class="kindh"><h3>${esc(EN?M.KINDS[k].en:M.KINDS[k].ar)}</h3><span class="mute">${M.CATS.filter(c=>c.kind===k).length} ${L('أقسام','categories')}</span></div><div class="cats">${M.CATS.filter(c=>c.kind===k).map(catTile).join('')}</div>`).join('');
+  const r2=box.querySelector('.prail');if(r2&&sl)r2.scrollLeft=sl}
 // the same product from several origins or suppliers ("fam" in the item details) is shown once, with its prices compared
 const fams={};all.forEach(s=>{const f=s.d&&s.d.fam;if(f)(fams[f]=fams[f]||[]).push(s)});
 const famPick={};
@@ -241,6 +260,15 @@ const pCat=$('pCat');if(pCat)M.CATS.forEach(c=>{const o=document.createElement('
 const post=o=>fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
 const sel=el=>el.options[el.selectedIndex].text;
 function check(id,ok,msg){const e=$(id);if(e)e.textContent=ok?'':msg;return ok}
+// when an order cannot reach the server and no WhatsApp number is set, the customer is never left at a dead end:
+// the basket and details stay on this device, with a retry button, an automatic retry when the connection returns, and the text to copy
+function rescue(out,msg,form){let r=out.querySelector('.rescue');if(!r){r=document.createElement('div');r.className='row rescue';out.appendChild(r)}
+  r.innerHTML=`<button type="button" class="btn pri sm" data-retry>${L('أعد المحاولة','Try again')}</button><button type="button" class="btn ghost sm" data-copy>${L('انسخ نص الطلب','Copy the order text')}</button>`;
+  const again=()=>{window.removeEventListener('online',again);if(r.isConnected){r.remove();form.requestSubmit()}};
+  r.querySelector('[data-retry]').onclick=again;window.addEventListener('online',again);
+  r.querySelector('[data-copy]').onclick=()=>{const done=()=>toast(T.copied);const old=()=>{const t=document.createElement('textarea');t.value=msg;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()};
+    navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(msg).then(done,old):old()}}
+const unrescue=out=>{const r=out.querySelector('.rescue');if(r)r.remove()};
 const oF=$('oForm');
 if(oF)oF.addEventListener('submit',async e=>{e.preventDefault();
   const n=$('oName').value.trim(),ph=$('oPhone').value.replace(/\s/g,''),em=$('oMail').value.trim(),addr=$('oAddr').value.trim(),note=$('oNote').value.trim();
@@ -255,11 +283,12 @@ if(oF)oF.addEventListener('submit',async e=>{e.preventDefault();
   const wa=$('oWa');wa.hidden=!WA;wa.href=`https://wa.me/${WA}?text=`+encodeURIComponent(msg);$('oOut').hidden=false;
   if(!CFG.API)remember('');
   const st=$('oState');
-  if(!CFG.API){st.className='status';st.innerHTML=L('اضغط «أرسل الطلب على واتساب» لإكمال طلبك.','Press “Send the order on WhatsApp” to complete your order.');return}
+  unrescue($('oOut'));
+  if(!CFG.API){st.className='status';if(WA){st.innerHTML=L('اضغط «أرسل الطلب على واتساب» لإكمال طلبك.','Press “Send the order on WhatsApp” to complete your order.')}else{st.textContent=T.offline;rescue($('oOut'),msg,oF)}return}
   st.className='status';st.textContent=T.sending;const btn=oF.querySelector('[type=submit]');btn.disabled=true;
   try{const j=await post({action:'request',name:n,phone:ph,email:em,type:sel($('oType')),plan:'',contact:sel($('oVia')),services,codes:[...cart.keys()],lang:EN?'en':'ar',page:location.href,hp:$('oHp').value});
     if(!j.ok)throw new Error(j.error);remember(j.id);st.className='status ok';st.innerHTML=T.sentOk(j.id,j.mailed);cart.clear();save();render();renderBasket()}
-  catch(err){st.className='status bad';st.textContent=T.sentFail}
+  catch(err){st.className='status bad';st.textContent=WA?T.sentFail:T.sentFailKeep;if(!WA)rescue($('oOut'),msg,oF)}
   finally{btn.disabled=false}
   $('oOut').scrollIntoView({block:'nearest'})});
 
@@ -283,11 +312,12 @@ if(pF)pF.addEventListener('submit',async e=>{e.preventDefault();
     `${L('السجل التجاري','Commercial registration')}: ${$('pCr').value.trim()||'-'}`,`${L('مناطق التغطية','Coverage')}: ${$('pArea').value.trim()||'-'}`,`${L('حسابات التواصل','Social accounts')}: ${$('pSocial').value.trim()||'-'}`,$('pMsg').value.trim()].filter(Boolean).join('\n');
   const msg=`${T.partnerHead}\n${L('الاسم','Name')}: ${n}\n${L('الجوال','Mobile')}: ${ph}${em?'\n'+L('البريد','Email')+': '+em:''}\n${services}`;
   $('pWa').hidden=!WA;$('pWa').href=`https://wa.me/${WA}?text=`+encodeURIComponent(msg);$('pOut').hidden=false;const st=$('pState');
-  if(!CFG.API){st.className='status';st.textContent=L('اضغط «أرسل على واتساب» لإكمال طلب الانضمام.','Press “Send on WhatsApp” to complete your application.');return}
+  unrescue($('pOut'));
+  if(!CFG.API){st.className='status';if(WA){st.textContent=L('اضغط «أرسل على واتساب» لإكمال طلب الانضمام.','Press “Send on WhatsApp” to complete your application.')}else{st.textContent=T.offline;rescue($('pOut'),msg,pF)}return}
   st.className='status';st.textContent=T.sending;const btn=pF.querySelector('[type=submit]');btn.disabled=true;
   try{const j=await post({action:'request',name:co+' - '+n,phone:ph,email:em,type:L('شريك معتمد','Partner'),plan:'',contact:'',services,codes:[pCat.value],lang:EN?'en':'ar',page:location.href,hp:$('pHp').value});
     if(!j.ok)throw new Error(j.error);st.className='status ok';st.innerHTML=T.pOk(j.id)}
-  catch(err){st.className='status bad';st.textContent=T.sentFail}
+  catch(err){st.className='status bad';st.textContent=WA?T.sentFail:T.sentFailKeep;if(!WA)rescue($('pOut'),msg,pF)}
   finally{btn.disabled=false}});
 
 // ---- tracking an order by its number and the last 4 digits of the mobile ----
