@@ -4,7 +4,7 @@
 // every value is written into the contract with textContent only.
 (function(){
 const CFG=window.JAHIZ_CONFIG||{};
-const CO={ar:'جاهز للمعاملات',en:'Jahiz for Transactions',
+const CO={ar:'جاهز',en:'Jahiz',
   title_ar:'المدير العام',title_en:'General Manager',addr_ar:'لوسيل، دولة قطر',addr_en:'Lusail, State of Qatar',cr:'',
   phone:CFG.PHONE||'',email:CFG.EMAIL||'',prefix:'JAH-CT'};
 const KEY='jahiz_contract',DRAFT=KEY+'_draft';
