@@ -84,7 +84,7 @@ function addRow(r){const i=rows.findIndex(x=>x.c&&x.c===r.c);if(i>=0)rows[i]=Obj
 // UI language (the contract itself is always in both languages)
 function ui(en){EN=en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';document.body.style.direction=en?'ltr':'rtl';
   document.querySelectorAll('[data-en]').forEach(el=>{if(!el.dataset.ar)el.dataset.ar=el.textContent;el.textContent=en?el.dataset.en:el.dataset.ar});
-  $('uiLang').textContent=en?'عربي':'English';$('uiLang').lang=en?'ar':'en';try{localStorage.setItem('jahiz_lang_ui',en?'en':'ar')}catch(e){}
+  $('uiLang').textContent=en?'العربية':'English';$('uiLang').lang=en?'ar':'en';try{localStorage.setItem('jahiz_lang_ui',en?'en':'ar')}catch(e){}
   drawRows();showCalc()}
 
 // start: a hand-off from the admin panel or «حسابي» wins over a draft left in this tab
