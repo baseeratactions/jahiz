@@ -196,7 +196,7 @@ a{color:inherit}
 .form input,.form select,.form textarea{font:inherit;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
 .form textarea{min-height:90px;resize:vertical}
 .form .agree{flex-direction:row;align-items:flex-start;gap:8px;font-weight:400}
-.form .agree input{width:auto;margin-top:6px}
+.form .agree input{width:22px;height:22px;min-width:22px;padding:0;margin-top:2px;flex:none;cursor:pointer}
 .err{color:var(--err);font-size:13px;min-height:0}
 .hp,.form .hp{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 @media (max-width:640px){.form{grid-template-columns:1fr}}
