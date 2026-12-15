@@ -425,3 +425,5 @@ footer .wrap.logins{display:flex;flex-direction:row;flex-wrap:wrap;justify-conte
 @media (min-width:980px){.prail{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;scroll-snap-type:none}}
 @media (prefers-reduced-motion:reduce){.pick{transition:none}.pick:hover{transform:none}}
 .rescue{margin-top:10px;gap:8px;flex-wrap:wrap}
+.lsw .gtsel{min-height:28px}
+footer b>a{display:inline-block;padding-block:3px}

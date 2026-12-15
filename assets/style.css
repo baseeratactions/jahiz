@@ -636,3 +636,6 @@ body.signed-client #whoLi{display:none!important}
 .eyebrow,.hero .eyebrow{color:var(--amber-text)}
 footer .fc b{color:#b0145a}
 .skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:50;background:var(--pri);color:var(--pri-ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.skip:focus{top:12px}main:focus{outline:none}
+/* touch targets (WCAG 2.5.8): language menu and footer links at least 24px tall */
+.lsw .gtsel{min-height:28px}
+footer span>a{display:inline-block;padding-block:3px}
