@@ -283,7 +283,12 @@ const area=$('oArea');if(area)AREAS.forEach(a=>{const o=document.createElement('
 const pCat=$('pCat');if(pCat)M.CATS.forEach(c=>{const o=document.createElement('option');o.value=c.code;o.textContent=`${c.icon} ${catName(c)}`;pCat.appendChild(o)});
 const post=o=>fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
 const sel=el=>el.options[el.selectedIndex].text;
-function check(id,ok,msg){const e=$(id);if(e)e.textContent=ok?'':msg;return ok}
+// each error message is linked to its field (aria-invalid + aria-describedby), and focus moves to the first field that needs fixing
+const ERR_FOR={eName:'oName',ePhone:'oPhone',eMail:'oMail',eAddr:'oAddr',eOk:'oOk',epCo:'pCo',epName:'pName',epPhone:'pPhone',epMail:'pMail',epCat:'pCat',epOk:'pOk'};
+function check(id,ok,msg){const e=$(id);if(e)e.textContent=ok?'':msg;const f=$(ERR_FOR[id]);
+  if(f&&e){if(ok)f.removeAttribute('aria-invalid');else f.setAttribute('aria-invalid','true');const d=(f.getAttribute('aria-describedby')||'').split(' ').filter(x=>x&&x!==id);if(!ok)d.push(id);if(d.length)f.setAttribute('aria-describedby',d.join(' '));else f.removeAttribute('aria-describedby')}
+  return ok}
+function focusFirstErr(form){const f=form&&form.querySelector('[aria-invalid="true"]');if(f)f.focus()}
 // when an order cannot reach the server and no WhatsApp number is set, the customer is never left at a dead end:
 // the basket and details stay on this device, with a retry button, an automatic retry when the connection returns, and the text to copy
 function rescue(out,msg,form){let r=out.querySelector('.rescue');if(!r){r=document.createElement('div');r.className='row rescue';out.appendChild(r)}
@@ -298,7 +303,7 @@ if(oF)oF.addEventListener('submit',async e=>{e.preventDefault();
   const n=$('oName').value.trim(),ph=$('oPhone').value.replace(/\s/g,''),em=$('oMail').value.trim(),addr=$('oAddr').value.trim(),note=$('oNote').value.trim();
   const ok=[check('eName',!!n,T.eName),check('ePhone',PHONE_RE.test(ph),T.ePhone),check('eMail',!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em),T.eMail),
     check('eBasket',cart.size?total()>=MIN:!!note,cart.size?T.eMin(Math.ceil(MIN-total())):T.eBasket),check('eAddr',!!addr,T.eAddr),check('eOk',$('oOk').checked,T.eOk)].every(Boolean);
-  if(!ok)return;
+  if(!ok){focusFirstErr(oF);return}
   const lines=basketLines(),info=[`${L('المنطقة','Area')}: ${sel(area)}`,`${L('العنوان','Address')}: ${addr}`,`${L('موعد التوصيل','Delivery time')}: ${sel($('oWhen'))}`,`${L('طريقة الدفع','Payment')}: ${sel($('oPay'))}`];
   if(note)info.push(`${L('ملاحظات','Notes')}: ${note}`);
   if(cart.size)info.push(`${T.est}: ${fmt(total())} ${CUR}`);
@@ -331,7 +336,7 @@ const pF=$('pForm');
 if(pF)pF.addEventListener('submit',async e=>{e.preventDefault();
   const co=$('pCo').value.trim(),n=$('pName').value.trim(),ph=$('pPhone').value.replace(/\s/g,''),em=$('pMail').value.trim();
   const ok=[check('epCo',!!co,T.eCo),check('epName',!!n,T.eName),check('epPhone',PHONE_RE.test(ph),T.ePhone),check('epMail',!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em),T.eMail),check('epCat',!!pCat.value,T.eCat),check('epOk',$('pOk').checked,T.eOk)].every(Boolean);
-  if(!ok)return;
+  if(!ok){focusFirstErr(pF);return}
   const services=[L('طلب انضمام شريك معتمد','Partner application'),`${L('الشركة أو المتجر','Company or shop')}: ${co}`,`${L('المجال','Field')}: ${sel(pCat).replace(/^\S+\s/,'')} (${pCat.value})`,
     `${L('السجل التجاري','Commercial registration')}: ${$('pCr').value.trim()||'-'}`,`${L('مناطق التغطية','Coverage')}: ${$('pArea').value.trim()||'-'}`,`${L('حسابات التواصل','Social accounts')}: ${$('pSocial').value.trim()||'-'}`,$('pMsg').value.trim()].filter(Boolean).join('\n');
   const msg=`${T.partnerHead}\n${L('الاسم','Name')}: ${n}\n${L('الجوال','Mobile')}: ${ph}${em?'\n'+L('البريد','Email')+': '+em:''}\n${services}`;
