@@ -20,6 +20,8 @@
 <meta property="og:description" content="مواد غذائية ومستلزمات وخدمات من شركات معتمدة، تطلبها من مكان واحد ويوصلها لك شريك موثوق.">
 <meta property="og:url" content="https://baseeratactions.github.io/jahiz/">
 <meta property="og:image" content="https://baseeratactions.github.io/jahiz/assets/og.png?v=3">
+<meta property="og:image:alt" content="شعار جاهز وعبارة «طلبك جاهز لحد بابك»: مواد غذائية ومستلزمات وخدمات من شركات معتمدة في قطر">
+<meta name="twitter:image:alt" content="شعار جاهز وعبارة «طلبك جاهز لحد بابك»: مواد غذائية ومستلزمات وخدمات من شركات معتمدة في قطر">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_QA">
@@ -30,9 +32,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/market.css?v=20261120b">
-<script src="assets/lang.js?v=20261019v" defer></script>
-<script src="assets/who.js?v=20261101L" defer></script>
+<link rel="stylesheet" href="assets/market.css?v=b95ebc6c4e">
+<script src="assets/lang.js?v=66f8698fc9" defer></script>
+<script src="assets/who.js?v=5bed47be33" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">تخطَّ إلى التسوّق</a>
@@ -100,7 +102,7 @@
         <label class="full agree"><input type="checkbox" id="oOk"><span>أوافق على <a href="legal.html" target="_blank" rel="noopener">شروط الاستخدام ودور جاهز كوسيط</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وعلى مشاركة بيانات التوصيل مع الشريك المنفّذ.<span class="err" id="eOk"></span></span></label>
         <div class="full row"><button class="btn pri" type="submit">أرسل الطلب</button><a class="btn ghost" href="https://wa.me/" target="_blank" rel="noopener">أو اطلب مباشرة على واتساب</a></div>
       </form>
-      <div id="oOut" hidden><div id="oState" class="status"></div><div class="row" style="margin-top:10px"><a class="btn green sm" id="oWa" href="https://wa.me/" target="_blank" rel="noopener">أرسل الطلب على واتساب</a></div></div>
+      <div id="oOut" hidden><div id="oState" class="status" role="status"></div><div class="row" style="margin-top:10px"><a class="btn green sm" id="oWa" href="https://wa.me/" target="_blank" rel="noopener">أرسل الطلب على واتساب</a></div></div>
     </div>
   </div>
 </div></section>
@@ -187,8 +189,8 @@
   <form class="form" id="pForm" novalidate>
     <label>اسم الشركة أو المتجر<input id="pCo" required autocomplete="organization"><span class="err" id="epCo"></span></label>
     <label>اسم المسؤول<input id="pName" required autocomplete="name"><span class="err" id="epName"></span></label>
-    <label>رقم الجوال<input id="pPhone" inputmode="tel" required dir="ltr" placeholder="5XXXXXXX"><span class="err" id="epPhone"></span></label>
-    <label>البريد الإلكتروني (اختياري)<input id="pMail" type="email" dir="ltr" placeholder="name@example.com"><span class="err" id="epMail"></span></label>
+    <label>رقم الجوال<input id="pPhone" inputmode="tel" autocomplete="tel-national" required dir="ltr" placeholder="5XXXXXXX"><span class="err" id="epPhone"></span></label>
+    <label>البريد الإلكتروني (اختياري)<input id="pMail" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com"><span class="err" id="epMail"></span></label>
     <label>مجال العمل<select id="pCat"><option value="">اختر القسم…</option></select><span class="err" id="epCat"></span></label>
     <label>رقم السجل التجاري<input id="pCr" dir="ltr" inputmode="numeric"></label>
     <label>مناطق التغطية والتوصيل<input id="pArea" placeholder="مثال: الدوحة، الريان، لوسيل"></label>
@@ -198,7 +200,7 @@
     <label class="full agree"><input type="checkbox" id="pOk"><span>أوافق على <a href="legal.html#partners" target="_blank" rel="noopener">شروط الشراكة</a> وعلى تواصل فريق جاهز معي.<span class="err" id="epOk"></span></span></label>
     <div class="full row"><button class="btn pri" type="submit">أرسل طلب الانضمام</button></div>
   </form>
-  <div id="pOut" hidden><div id="pState" class="status"></div><div class="row" style="margin-top:10px"><a class="btn green sm" id="pWa" href="https://wa.me/" target="_blank" rel="noopener">أرسل على واتساب</a></div></div>
+  <div id="pOut" hidden><div id="pState" class="status" role="status"></div><div class="row" style="margin-top:10px"><a class="btn green sm" id="pWa" href="https://wa.me/" target="_blank" rel="noopener">أرسل على واتساب</a></div></div>
 </div></section>
 
 </main>
@@ -214,11 +216,11 @@
 <a class="wa-fab" href="https://wa.me/" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب" title="تواصل معنا على واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>
 <div class="toast" id="toast" hidden></div>
 <script src="assets/config.js?v=20261127"></script>
-<script src="assets/contact.js?v=20261127" defer></script>
+<script src="assets/contact.js?v=20261220" defer></script>
 <script src="assets/market-data.js?v=20261025b"></script>
 <script src="assets/market-store.js?v=20261025a"></script>
-<script src="assets/market.js?v=20261127"></script>
-<script src="assets/today.js?v=20261119a"></script>
+<script src="assets/market.js?v=20261220"></script>
+<script src="assets/today.js?v=20261219"></script>
 <script src="assets/sv.js" defer></script>
 </body>
 </html>

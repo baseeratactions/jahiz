@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261121a">
-<script src="../assets/theme.js?v=20261019v"></script>
-<script src="../assets/lang.js?v=20261019v" defer></script>
-<script src="../assets/who.js?v=20261101L" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=42787624a9">
+<script src="../assets/theme.js?v=0a31a7b21e"></script>
+<script src="../assets/lang.js?v=66f8698fc9" defer></script>
+<script src="../assets/who.js?v=5bed47be33" defer></script>
 </head>
 <body class="portal-page">
 <a class="skip" href="#main">Skip to main content</a>
@@ -54,7 +54,7 @@
   <form id="signF" class="panel" hidden novalidate>
     <h2 class="full">1. Contact person</h2>
     <label>Full name<input id="sName" autocomplete="name" required></label>
-    <label>Mobile number<input id="sPhone" inputmode="tel" dir="ltr" placeholder="5XXXXXXX" required></label>
+    <label>Mobile number<input id="sPhone" inputmode="tel" autocomplete="tel-national" dir="ltr" placeholder="5XXXXXXX" required></label>
     <label class="full">Email (optional, for confirmations)<input id="sMail" type="email" inputmode="email" autocomplete="email" dir="ltr"></label>
     <h2 class="full">2. Company details (leave empty if you are an individual)</h2>
     <label class="full">Company name as on the commercial registration<input id="sCo" autocomplete="organization"></label>
@@ -119,12 +119,12 @@
       <label>Company or personal name<input name="name" required></label>
       <label>Type<select name="type"><option value="منشأة">Establishment</option><option value="فرد">Individual</option></select></label>
       <label>Mobile number<input name="phone" dir="ltr" readonly><span class="mute sm">To change the number, message us on WhatsApp</span></label>
-      <label>Email<input name="email" type="email" dir="ltr"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" dir="ltr"></label>
       <label>Commercial registration no.<input name="cr" dir="ltr"></label>
       <label>Establishment card no.<input name="estCard" dir="ltr"></label>
       <label>Tax number<input name="taxNo" dir="ltr"></label>
       <label>Qatar ID (optional)<input name="qid" dir="ltr"></label>
-      <label class="full">Address<input name="address"></label>
+      <label class="full">Address<input name="address" autocomplete="street-address"></label>
       <div class="contact full"><button class="btn pri" type="submit">Save details</button></div>
     </form>
   </div>
@@ -157,8 +157,8 @@
 <footer><div class="wrap fc"><b>Contact us</b><a href="tel:" data-phone data-pre="☎ " dir="ltr"></a><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:" data-mail data-pre="✉ " dir="ltr"></a></div><div class="wrap"><span>Jahiz · Lusail, Qatar</span><span><a href="legal.html">Legal documents</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 <div class="toast" id="toast" hidden></div>
 <script src="../assets/config.js?v=20261127"></script>
-<script src="../assets/contact.js?v=20261127" defer></script>
-<script src="../assets/sitetext.js?v=20261127"></script>
+<script src="../assets/contact.js?v=20261220" defer></script>
+<script src="../assets/sitetext.js?v=20261220"></script>
 <script src="../assets/data.js?v=20261024j"></script>
 <script src="../assets/details.js?v=20261024i"></script>
 <script src="../assets/catalog.js?v=20261024i"></script>

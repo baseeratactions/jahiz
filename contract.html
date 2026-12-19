@@ -4,25 +4,28 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://translate.googleapis.com https://translate-pa.googleapis.com https://sijil.baseeratactions.workers.dev; frame-src https://translate.google.com https://translate.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>عقد تقديم خدمات | جاهز للمعاملات</title>
-<meta name="description" content="عقد تقديم خدمات بين جاهز للمعاملات والعميل، بالعربية والإنجليزية، يُستكمل ويُطبع للتوقيع والختم.">
+<title>عقد تقديم خدمات | جاهز</title>
+<meta name="description" content="عقد تقديم خدمات بين جاهز والعميل، بالعربية والإنجليزية، يُستكمل ويُطبع للتوقيع والختم.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#6d28d9">
 <link rel="icon" href="assets/jahiz-mark-v3.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261121a">
-<link rel="stylesheet" href="assets/contract.css?v=20261114a">
-<script src="assets/theme.js?v=20261019v"></script>
+<link rel="stylesheet" href="assets/style.css?v=42787624a9">
+<link rel="stylesheet" href="assets/contract.css?v=7e3892708f">
+<script src="assets/theme.js?v=0a31a7b21e"></script>
 </head>
 <body>
+<a class="skip noprint" href="#main" data-en="Skip to main content">تخطَّ إلى المحتوى الرئيسي</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/jahiz-mark-v3.svg" alt="" width="34" height="34" style="border-radius:9px;display:block">جاهز</a>
   <div class="plainnav" role="navigation" aria-label="روابط الموقع"><a href="index.html" data-en="Home">الرئيسية</a><a href="index.html#services" data-en="Services">الخدمات</a><a href="portal.html" class="acct" data-en="My account">حسابي</a><button type="button" class="linkbtn lang" id="uiLang" lang="en">English</button></div>
 </div></header>
 
-<main id="main" class="sec"><div class="wrap ct">
+<main id="main" class="sec" tabindex="-1"><div class="wrap ct">
 
 <section class="ctform noprint" aria-labelledby="fT">
   <h1 id="fT" data-en="Service contract">عقد تقديم خدمات</h1>
@@ -36,21 +39,21 @@
       <label><span data-en="Expected duration (working days)">المدة التقديرية (أيام عمل)</span><input name="days" type="number" min="1" max="720" inputmode="numeric"></label>
     </fieldset>
     <fieldset><legend data-en="Client (second party)">بيانات العميل (الطرف الثاني)</legend>
-      <label class="wide"><span data-en="Company name as in the commercial registration">اسم الشركة كما في السجل التجاري</span><input name="cName" maxlength="160" required></label>
+      <label class="wide"><span data-en="Company name as in the commercial registration">اسم الشركة كما في السجل التجاري</span><input name="cName" maxlength="160" required autocomplete="organization"></label>
       <label><span data-en="Commercial registration no.">رقم السجل التجاري</span><input name="cCr" dir="ltr" maxlength="40"></label>
       <label><span data-en="Establishment card no.">رقم بطاقة المنشأة</span><input name="cEst" dir="ltr" maxlength="40"></label>
-      <label class="wide"><span data-en="Address">العنوان</span><input name="cAddr" maxlength="200"></label>
+      <label class="wide"><span data-en="Address">العنوان</span><input name="cAddr" maxlength="200" autocomplete="street-address"></label>
       <label><span data-en="Authorised representative">اسم الممثل المفوض بالتوقيع</span><input name="cRep" maxlength="120"></label>
       <label><span data-en="Capacity / title">صفته</span><input name="cRepTitle" maxlength="80"></label>
       <label><span data-en="Representative QID / passport no.">رقم البطاقة الشخصية أو الجواز للممثل</span><input name="cQid" dir="ltr" maxlength="40"></label>
-      <label><span data-en="Mobile">الجوال</span><input name="cPhone" dir="ltr" inputmode="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
-      <label><span data-en="Email">البريد الإلكتروني</span><input name="cEmail" dir="ltr" type="email" maxlength="120"></label>
+      <label><span data-en="Mobile">الجوال</span><input name="cPhone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
+      <label><span data-en="Email">البريد الإلكتروني</span><input name="cEmail" dir="ltr" type="email" autocomplete="email" maxlength="120"></label>
     </fieldset>
 
     <fieldset><legend data-en="Contact person and item requirements">المسؤول عن التواصل ومتطلبات الأصناف</legend>
-      <label><span data-en="Contact person name">اسم المسؤول عن التواصل</span><input name="kName" maxlength="120"></label>
-      <label><span data-en="Contact person mobile">جوال المسؤول عن التواصل</span><input name="kPhone" dir="ltr" inputmode="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
-      <label><span data-en="Contact person email">بريد المسؤول عن التواصل</span><input name="kEmail" dir="ltr" type="email" maxlength="120"></label>
+      <label><span data-en="Contact person name">اسم المسؤول عن التواصل</span><input name="kName" maxlength="120" autocomplete="name"></label>
+      <label><span data-en="Contact person mobile">جوال المسؤول عن التواصل</span><input name="kPhone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
+      <label><span data-en="Contact person email">بريد المسؤول عن التواصل</span><input name="kEmail" dir="ltr" type="email" autocomplete="email" maxlength="120"></label>
       <label><span data-en="Phone of the person in charge of the autobook or work card">هاتف المسؤول عن الأوتوب أو بطاقة العمل</span><input name="rOtob" dir="ltr" inputmode="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
       <label><span data-en="Markup percentage for all items (%)">نسبة الزيادة لكل الأصناف (%)</span><input name="rMarkup" type="number" min="0" max="1000" step="any" inputmode="decimal"></label>
       <label><span data-en="Items Excel file">ملف الأصناف Excel</span><select name="rExcel"><option value="" data-en="Choose">اختر</option><option value="client" data-en="Provided by the client">يسلّمه العميل</option><option value="prep" data-en="Prepared by Jahiz (+ QAR 300)">يُعدّه جاهز (+ 300 ر.ق)</option></select></label>
@@ -74,7 +77,7 @@
 
     <fieldset class="accept"><legend data-en="Client acceptance">موافقة العميل</legend>
       <label class="chk wide"><input type="checkbox" id="agree"> <span data-en="I have read the contract and its annex in full and agree to them on behalf of the company named above.">قرأت العقد وملحقه كاملين، وأوافق عليهما نيابة عن الشركة المذكورة أعلاه.</span></label>
-      <label class="wide"><span data-en="Full name of the person agreeing">الاسم الكامل للموافق</span><input id="agreeName" maxlength="120"></label>
+      <label class="wide"><span data-en="Full name of the person agreeing">الاسم الكامل للموافق</span><input id="agreeName" maxlength="120" autocomplete="name"></label>
     </fieldset>
 
     <div class="actions">
@@ -312,13 +315,13 @@
 <aside class="lawyer noprint" data-en="Internal note: this contract is a professional draft. We recommend a review by a lawyer licensed in Qatar before it is adopted as the final version.">ملاحظة داخلية: هذا العقد مسودة احترافية، ويُستحسن مراجعته من محامٍ مرخص في دولة قطر قبل اعتماده نسخةً نهائية.</aside>
 </div></main>
 
-<footer class="noprint"><div class="wrap fc"><b data-en="Contact">للتواصل</b><a href="tel:" data-phone data-pre="☎ " dir="ltr"></a><a href="https://wa.me/" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a><a href="mailto:" data-mail data-pre="✉ " dir="ltr"></a></div><div class="wrap"><span>جاهز للمعاملات · لوسيل، قطر</span><span><a href="legal.html" data-en="Legal documents">المستندات القانونية</a> · <a href="portal.html" data-en="My account">حسابي</a></span></div></footer>
+<footer class="noprint"><div class="wrap fc"><b data-en="Contact">للتواصل</b><a href="tel:" data-phone data-pre="☎ " dir="ltr"></a><a href="https://wa.me/" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a><a href="mailto:" data-mail data-pre="✉ " dir="ltr"></a></div><div class="wrap"><span>جاهز · لوسيل، قطر</span><span><a href="legal.html" data-en="Legal documents">المستندات القانونية</a> · <a href="portal.html" data-en="My account">حسابي</a></span></div></footer>
 <div class="toast" id="toast" role="status" hidden></div>
 <script src="assets/config.js?v=20261127"></script>
-<script src="assets/contact.js?v=20261127" defer></script>
+<script src="assets/contact.js?v=20261220" defer></script>
 <script src="assets/data.js?v=20261024j"></script>
 <script src="assets/details.js?v=20261024i"></script>
 <script src="assets/catalog.js?v=20261024i"></script>
-<script src="assets/contract.js?v=20261127"></script>
+<script src="assets/contract.js?v=20261209"></script>
 <script src="assets/sv.js" defer></script>
 </body></html>

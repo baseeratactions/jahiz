@@ -255,3 +255,9 @@ body.crm{--amber-ink:#ffffff}
 /* الرسم الشهري يتسع لاثني عشر شهراً على الجوال، وجدول التقارير يمرّ داخل بطاقته، فلا تتمدد الصفحة أفقياً */
 #rpOut .panel{overflow-x:auto}
 @media (max-width:520px){.cols{gap:3px}.cols>.col{min-width:0}.cols .col small{font-size:10px}.cols .col:nth-last-child(even) small{visibility:hidden}}
+
+/* mobile numbers stay on one line in tables and cards */
+.tel{white-space:nowrap}
+/* the panel title keeps one line; the signed-in chip moves below it when space runs out */
+.crm .top .brand{flex:0 0 auto;white-space:nowrap}
+.crm .crmwho{flex:0 1 auto;min-width:0}
