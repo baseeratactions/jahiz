@@ -6,6 +6,9 @@ const CFG=window.JAHIZ_CONFIG||{};
 const D=window.DETAILS||{};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// a Qatari mobile shown as +974 0000 0000, isolated so the groups keep their order in Arabic rows
+const phF=v=>{const d=String(v||'').replace(/\D/g,''),l=d.length===8||(d.length===11&&d.startsWith('974'))?d.slice(-8):'';return l?`+974 ${l.slice(0,4)} ${l.slice(4)}`:String(v==null?'':v)};
+const phH=v=>`<bdi dir="ltr" class="tel">${esc(phF(v))}</bdi>`;
 const fmt=n=>(Number(n)||0).toLocaleString('en-US');
 const STATUSES=['جديدة','بانتظار المستندات','قيد التقديم','قيد المتابعة لدى الجهة','بانتظار العميل','منجزة','ملغاة'];
 const CLOSED=['منجزة','ملغاة'];
@@ -149,7 +152,7 @@ function renderDash(){
   $('kpis').innerHTML=[['العملاء',DB.Clients.length],['طلبات جديدة',nreq.length],['معاملات مفتوحة',open.length],['رسائل تنتظر الرد',waiting.length],['متأخرة',late.length],['منجزة هذا الشهر',done.length],...(can('finance')?[['أتعاب منجزة هذا الشهر',fmt(done.reduce((a,t)=>a+(+t.fee||0),0))+' ر.ق'],['مستحق على العملاء',fmt(due)+' ر.ق']]:[])]
     .map(([k,v])=>`<div class="kpi"><b class="num">${v}</b><span>${k}</span></div>`).join('');
   const li=(arr,f)=>arr.length?`<ul class="plain">${arr.slice(0,12).map(x=>`<li>${f(x)}</li>`).join('')}</ul>`:'<p class="mute">لا يوجد.</p>';
-  $('dReq').innerHTML=li(nreq,r=>`${link(r.clientId,r.name)} · <span class="num">${esc(r.phone)}</span> · <small class="mute">${esc(dmy(r.created))}</small>`);
+  $('dReq').innerHTML=li(nreq,r=>`${link(r.clientId,r.name)} · <span class="num">${phH(r.phone)}</span> · <small class="mute">${esc(dmy(r.created))}</small>`);
   $('dLate').innerHTML=li(late,t=>`<a href="#" data-txn="${t.id}">${esc(t.service)}</a> · ${link(t.clientId,cli(t.clientId).name)} · <span class="bad">متأخرة ${-days(t.dueDate)} يوم</span>`);
   $('dRenew').innerHTML=li(renew,t=>`<a href="#" data-txn="${t.id}">${esc(t.service)}</a> · ${link(t.clientId,cli(t.clientId).name)} · تنتهي بعد ${days(t.expiryDate)} يوم`);
   $('dPlans').innerHTML=li(plans,c=>`${link(c.id,c.name)} · باقة ${esc(c.plan)} · تنتهي بعد ${days(c.planEnd)} يوم`);
@@ -162,7 +165,7 @@ REQ_ST.forEach(s=>$('reqF').insertAdjacentHTML('beforeend',`<option>${s}</option
 $('reqF').onchange=$('reqQ').oninput=renderReq;
 function renderReq(){const f=$('reqF').value,q=$('reqQ').value.trim();
   const rows=DB.Requests.filter(r=>(!f||r.status===f)&&(!q||(r.name+' '+r.phone+' '+r.id).includes(q))).sort((a,b)=>a.created<b.created?1:-1).map(r=>`<tr>
-    <td class="num">${esc(r.id)}<br><small class="mute">${esc(dmy(r.created))}</small></td><td>${link(r.clientId,r.name)}<br><small class="num">${esc(r.phone)}</small>${r.email?`<br><small dir="ltr">${esc(r.email)}</small>`:''}</td>
+    <td class="num">${esc(r.id)}<br><small class="mute">${esc(dmy(r.created))}</small></td><td>${link(r.clientId,r.name)}<br><small class="num">${phH(r.phone)}</small>${r.email?`<br><small dir="ltr">${esc(r.email)}</small>`:''}</td>
     <td class="pre">${esc(r.services)}</td><td>${esc(r.plan||'')}</td><td>${r.mailed==='نعم'?'أُرسل':'—'}</td>
     <td><select data-rq="${esc(r.id)}">${REQ_ST.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select>
     <div class="acts"><button class="btn xs ghost" type="button" data-conv="${esc(r.id)}">تحويل إلى معاملات</button>${r.email?`<button class="btn xs ghost" type="button" data-rmail="${esc(r.id)}">رد بالبريد</button>`:''}</div></td></tr>`);
@@ -182,12 +185,12 @@ function renderCli(){const q=$('cliQ').value.trim();
   const rows=DB.Clients.filter(c=>!q||[c.name,c.phone,c.qid,c.cr,c.estCard,c.email,c.id].join(' ').includes(q)).sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar')).map(c=>{
     const tx=DB.Transactions.filter(t=>t.clientId===c.id),open=tx.filter(t=>!CLOSED.includes(t.status)).length;
     const acc=DB.Accounts.find(a=>a.clientId===c.id),un=unreadBy().find(x=>x[0]===c.id);
-    return `<tr><td><button type="button" class="btn xs pri openf" data-client="${esc(c.id)}" title="فتح الملف الكامل للعميل" aria-label="فتح الملف الكامل لـ ${esc(c.name)}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h7l2 2h9v11H3z"/></svg> الملف</button></td><td class="num">${esc(c.id)}</td><td>${link(c.id,c.name)}${un?` <span class="pill num" title="رسائل تنتظر الرد">${un[1]}</span>`:''}<br><small class="mute">${esc(c.type)}</small></td><td class="num">${esc(c.phone)}</td><td class="num">${esc(c.qid||c.cr||'')}</td><td>${acc?`<span class="st ${acc.status==='مفعّل'?'st-5':'st-1'}">${esc(acc.status)}</span>`:'<small class="mute">لا يوجد</small>'}</td><td>${esc(c.plan||'')}</td><td class="num">${tx.length} / ${open}</td><td><small>${esc(String(c.requirements||'').slice(0,80))}</small></td></tr>`});
+    return `<tr><td><button type="button" class="btn xs pri openf" data-client="${esc(c.id)}" title="فتح الملف الكامل للعميل" aria-label="فتح الملف الكامل لـ ${esc(c.name)}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h7l2 2h9v11H3z"/></svg> الملف</button></td><td class="num">${esc(c.id)}</td><td>${link(c.id,c.name)}${un?` <span class="pill num" title="رسائل تنتظر الرد">${un[1]}</span>`:''}<br><small class="mute">${esc(c.type)}</small></td><td class="num">${phH(c.phone)}</td><td class="num">${esc(c.qid||c.cr||'')}</td><td>${acc?`<span class="st ${acc.status==='مفعّل'?'st-5':'st-1'}">${esc(acc.status)}</span>`:'<small class="mute">لا يوجد</small>'}</td><td>${esc(c.plan||'')}</td><td class="num">${tx.length} / ${open}</td><td><small>${esc(String(c.requirements||'').slice(0,80))}</small></td></tr>`});
   $('cliT').innerHTML=table(['','الرقم','الاسم','الجوال','الرقم الشخصي أو السجل','الحساب','الباقة','المعاملات / المفتوحة','المتطلبات'],rows)}
 const FIELDS={qid:'الرقم الشخصي',cr:'السجل التجاري',estCard:'بطاقة المنشأة',taxNo:'الرقم الضريبي',phone:'الجوال',email:'البريد',plan:'الباقة',planEnd:'نهاية الاشتراك',address:'العنوان',source:'المصدر',created:'تاريخ الإضافة'};
 function renderClient(){const c=cli(curClient);if(!c.id){go('cli');return}
   $('cName').textContent=`${c.name} · ${c.id}`;$('cWa').href='https://wa.me/974'+String(c.phone||'').slice(-8);
-  $('cInfo').innerHTML=Object.entries(FIELDS).filter(([k])=>c[k]).map(([k,l])=>`<dt>${l}</dt><dd class="${/qid|cr|estCard|taxNo|phone/.test(k)?'num':''}" ${k==='email'?'dir="ltr"':''}>${esc(/^(created|planEnd)$/.test(k)?dmy(c[k]):c[k])}</dd>`).join('')||'<p class="mute">لا توجد بيانات إضافية.</p>';
+  $('cInfo').innerHTML=Object.entries(FIELDS).filter(([k])=>c[k]).map(([k,l])=>`<dt>${l}</dt><dd class="${/qid|cr|estCard|taxNo|phone/.test(k)?'num':''}" ${k==='email'?'dir="ltr"':''}>${k==='phone'?phH(c[k]):esc(/^(created|planEnd)$/.test(k)?dmy(c[k]):c[k])}</dd>`).join('')||'<p class="mute">لا توجد بيانات إضافية.</p>';
   $('cReq').innerHTML=`<p class="pre">${esc(c.requirements||'لا توجد متطلبات مسجلة.')}</p>${c.notes?`<p class="pre mute">${esc(c.notes)}</p>`:''}`;
   const tx=DB.Transactions.filter(t=>t.clientId===c.id).sort((a,b)=>a.created<b.created?1:-1);
   $('cTx').innerHTML=txTable(tx,false);

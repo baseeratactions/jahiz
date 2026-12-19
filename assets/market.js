@@ -14,6 +14,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const L=(a,e)=>EN?e:a;
 const CUR=L('ر.ق','QAR');
 const PHONE_RE=/^(\+?974)?[3567]\d{7}$/;
+// a Qatari mobile shown as +974 0000 0000, kept left-to-right inside Arabic text
+const phShow=v=>{const d=String(v||'').replace(/\D/g,''),l=d.length===8||(d.length===11&&d.startsWith('974'))?d.slice(-8):'';return l?'\u2066+974 '+l.slice(0,4)+' '+l.slice(4)+'\u2069':String(v||'')};
 const AREAS=EN?['Doha','Al Rayyan','Lusail','Al Wakrah','Al Khor','Umm Salal','Al Daayen','Al Shamal','Al Sheehaniya']:['الدوحة','الريان','لوسيل','الوكرة','الخور','أم صلال','الظعاين','الشمال','الشحانية'];
 const T={
   all:L('الكل','All'),from:L('يبدأ من','from'),add:L('أضف','Add'),items:n=>EN?`${n} items`:`${n} ${n<=10?'بنود':'بنداً'}`,
@@ -308,7 +310,7 @@ if(oF)oF.addEventListener('submit',async e=>{e.preventDefault();
   if(note)info.push(`${L('ملاحظات','Notes')}: ${note}`);
   if(cart.size)info.push(`${T.est}: ${fmt(total())} ${CUR}`);
   const services=[...lines,...info].join('\n');
-  const msg=`${T.orderHead}\n${L('الاسم','Name')}: ${n}\n${L('الجوال','Mobile')}: ${ph}${em?'\n'+L('البريد','Email')+': '+em:''}\n\n${services}`;
+  const msg=`${T.orderHead}\n${L('الاسم','Name')}: ${n}\n${L('الجوال','Mobile')}: ${phShow(ph)}${em?'\n'+L('البريد','Email')+': '+em:''}\n\n${services}`;
   const wa=$('oWa');wa.hidden=!WA;wa.href=`https://wa.me/${WA}?text=`+encodeURIComponent(msg);$('oOut').hidden=false;
   if(!CFG.API)remember('');
   const st=$('oState');
@@ -339,7 +341,7 @@ if(pF)pF.addEventListener('submit',async e=>{e.preventDefault();
   if(!ok){focusFirstErr(pF);return}
   const services=[L('طلب انضمام شريك معتمد','Partner application'),`${L('الشركة أو المتجر','Company or shop')}: ${co}`,`${L('المجال','Field')}: ${sel(pCat).replace(/^\S+\s/,'')} (${pCat.value})`,
     `${L('السجل التجاري','Commercial registration')}: ${$('pCr').value.trim()||'-'}`,`${L('مناطق التغطية','Coverage')}: ${$('pArea').value.trim()||'-'}`,`${L('حسابات التواصل','Social accounts')}: ${$('pSocial').value.trim()||'-'}`,$('pMsg').value.trim()].filter(Boolean).join('\n');
-  const msg=`${T.partnerHead}\n${L('الاسم','Name')}: ${n}\n${L('الجوال','Mobile')}: ${ph}${em?'\n'+L('البريد','Email')+': '+em:''}\n${services}`;
+  const msg=`${T.partnerHead}\n${L('الاسم','Name')}: ${n}\n${L('الجوال','Mobile')}: ${phShow(ph)}${em?'\n'+L('البريد','Email')+': '+em:''}\n${services}`;
   $('pWa').hidden=!WA;$('pWa').href=`https://wa.me/${WA}?text=`+encodeURIComponent(msg);$('pOut').hidden=false;const st=$('pState');
   unrescue($('pOut'));
   if(!CFG.API){st.className='status';if(WA){st.textContent=L('اضغط «أرسل على واتساب» لإكمال طلب الانضمام.','Press “Send on WhatsApp” to complete your application.')}else{st.textContent=T.offline;rescue($('pOut'),msg,pF)}return}
@@ -368,7 +370,7 @@ const NAMES={instagram:'Instagram',tiktok:'TikTok',snapchat:'Snapchat',x:'X',fac
 if(soc){const links=Object.entries(NAMES).filter(([k])=>/^https:\/\//.test(S[k]||'')).map(([k,n])=>`<a href="${esc(S[k])}" target="_blank" rel="noopener">${n}</a>`);
   soc.innerHTML=(WA?`<a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a>`:'')+links.join('')}
 if(WA)document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{if(!a.id)a.href=a.href.replace(/wa\.me\/\d*/,'wa.me/'+WA)});
-document.querySelectorAll('[data-phone]').forEach(a=>{const p=CFG.PHONE||(WA?'+'+WA:'');a.textContent=(a.getAttribute('data-pre')||'')+p;if(a.tagName==='A'){a.href=p?'tel:+'+p.replace(/\D/g,''):'tel:';a.hidden=!p}});
+document.querySelectorAll('[data-phone]').forEach(a=>{const p=CFG.PHONE||(WA?(/^974\d{8}$/.test(WA)?phShow(WA).replace(/[\u2066\u2069]/g,''):'+'+WA):'');a.textContent=(a.getAttribute('data-pre')||'')+p;a.dir='ltr';if(a.tagName==='A'){a.href=p?'tel:+'+p.replace(/\D/g,''):'tel:';a.hidden=!p}});
 document.querySelectorAll('[data-mail]').forEach(a=>{const m=CFG.EMAIL||'';a.textContent=(a.getAttribute('data-pre')||'')+m;a.href='mailto:'+m;a.hidden=!m});
 
 // ---- mobile menu ----
