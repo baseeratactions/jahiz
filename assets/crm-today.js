@@ -228,7 +228,7 @@ function find(q){const s=q.trim().toLowerCase(),dg=s.replace(/\D/g,''),idm=s.mat
   return cs.slice(0,4).map(c=>{const T=DB.Transactions.filter(t=>t.clientId===c.id),open=T.filter(t=>!CLOSED.includes(t.status)),bal=T.filter(t=>t.status!=='ملغاة').reduce((a,t)=>a+balance(t),0);
     const lg=DB.Log.filter(l=>l.clientId===c.id).sort((a,b)=>a.created<b.created?1:-1)[0],R=DB.Requests.filter(r=>r.clientId===c.id&&(r.status==='جديد'||r.status==='تم التواصل'));
     const its=items.filter(x=>x.clientId===c.id);
-    return `<div class="td-cli"><p>${link(c.id,c.name)} <small class="mute num">${esc(c.id)}${c.phone?' · '+esc(c.phone):''}</small></p><ul class="plain sm">
+    return `<div class="td-cli"><p>${link(c.id,c.name)} <small class="mute num">${esc(c.id)}${c.phone?' · '+phH(c.phone):''}</small></p><ul class="plain sm">
       <li>${L('معاملات مفتوحة','Open transactions')}: <b class="num">${open.length}</b>${open.length?' · '+open.slice(0,3).map(t=>`<a href="#" data-txn="${esc(t.id)}">${esc(t.service)}</a> (${esc(trS(t.status))})`).join('، '):''}</li>
       ${R.length?`<li>${L('طلبات مفتوحة','Open requests')}: ${R.map(r=>`<span class="num">${esc(r.id)}</span> (${esc(trS(r.status))})`).join('، ')}</li>`:''}
       ${can('finance')?`<li>${L('المستحق عليه','Balance owed')}: <b class="num ${bal>0?'bad':''}">${money(bal)}</b></li>`:''}

@@ -355,7 +355,7 @@ $('tDocs').addEventListener('change',e=>{const i=e.target.dataset.di;if(i!=null)
 $('tDocAdd').onclick=()=>{const v=$('tDocNew').value.trim();if(v){tDocs.push({t:v,ok:false});$('tDocNew').value='';drawDocs()}};
 function openTx(t){if(!t)return;editT=t;fT.reset();
   fT.elements.assignee.innerHTML=staffOptions(t.assignee);
-  fT.elements.clientId.innerHTML='<option value="">اختر العميل…</option>'+DB.Clients.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} · ${esc(c.phone)}</option>`).join('');
+  fT.elements.clientId.innerHTML='<option value="">اختر العميل…</option>'+DB.Clients.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} · \u2066${esc(phF(c.phone))}\u2069</option>`).join('');
   Object.keys(t).forEach(k=>{if(fT.elements[k]&&k!=='docs')fT.elements[k].value=t[k]==null?'':t[k]});
   fT.elements.progress.value=txProgress(t);$('tProgV').textContent=fT.elements.progress.value+'%';drawTxPays(t);
   tDocs=parseDocs(t.docs);drawDocs();$('delT').hidden=!t.id;$('dlgTT').textContent=t.id?`المعاملة ${t.id}`:'معاملة جديدة';$('dlgT').showModal()}
@@ -633,7 +633,7 @@ function printDoc(title,body){const w=window.open('','_blank');if(!w){toast(L('�
 const trx=x=>EN&&window.CRM_I18N?CRM_I18N.tr(String(x||'')):x;   // the print window has no live translator
 function printReceipt(id){const p=DB.Payments.find(x=>x.id===id);if(!p)return;const t=DB.Transactions.find(x=>x.id===p.txnId)||{},c=cli(p.clientId);
   printDoc(L('سند قبض ','Receipt ')+p.receiptNo,`<h1>${L('سند قبض','Payment receipt')}</h1><p>${L('رقم السند','Receipt no.')}: <b dir="ltr">${esc(p.receiptNo)}</b> · ${L('التاريخ','Date')}: <b>${esc(dmy(p.date))}</b></p>
-  <table><tr><th>${L('استلمنا من','Received from')}</th><td>${esc(c.name||'')}${c.phone?` · <span dir="ltr">${esc(c.phone)}</span>`:''}</td></tr><tr><th>${L('المبلغ','Amount')}</th><td class="big">${money(p.amount)}</td></tr>
+  <table><tr><th>${L('استلمنا من','Received from')}</th><td>${esc(c.name||'')}${c.phone?` · <span dir="ltr">${esc(phF(c.phone))}</span>`:''}</td></tr><tr><th>${L('المبلغ','Amount')}</th><td class="big">${money(p.amount)}</td></tr>
   <tr><th>${L('طريقة الدفع','Method')}</th><td>${esc(trx(p.method))}</td></tr><tr><th>${L('عن المعاملة','For transaction')}</th><td>${esc(t.id||p.txnId)} · ${esc(trx(t.service||''))}</td></tr>${p.note?`<tr><th>${L('ملاحظة','Note')}</th><td>${esc(p.note)}</td></tr>`:''}
   <tr><th>${L('المتبقي على المعاملة بعد هذه الدفعة','Balance on the transaction')}</th><td>${money(balance(t))}</td></tr></table>
   <div class="sig"><div>${L('المستلم','Received by')}: ${esc(staffName(p.by))}</div><div>${L('الختم والتوقيع','Stamp and signature')}</div></div>`)}

@@ -48,6 +48,8 @@ function forms(){document.querySelectorAll('form[data-grow]').forEach(form=>{
   form.addEventListener('submit',async ev=>{ev.preventDefault();
     const out=form.querySelector('.gf-out'),btn=form.querySelector('button[type=submit]');
     const v=n=>{const x=form.elements[n];return x?String(x.type==='checkbox'?(x.checked?'1':''):x.value).trim():''};
+    // a Qatari mobile in the house format +974 0000 0000, kept left-to-right inside Arabic text
+    const qaPh=x=>{const d=x.replace(/\D/g,''),l=d.length===8||(d.length===11&&d.startsWith('974'))?d.slice(-8):'';return l?'\u2066+974 '+l.slice(0,4)+' '+l.slice(4)+'\u2069':x};
     const name=v('name').slice(0,120),phone=v('phone').replace(/[\s-]/g,'').slice(0,20);
     const say=(m,ok)=>{out.textContent=m;out.className='gf-out '+(ok?'ok':'bad')};
     if(name.length<2)return say(t('اكتب الاسم من فضلك.','Please enter your name.'));
@@ -64,7 +66,7 @@ function forms(){document.querySelectorAll('form[data-grow]').forEach(form=>{
         services:text.slice(0,2900),codes:(form.dataset.codes||'').split(' ').filter(Boolean),lang:EN?'en':'ar',page:location.href,hp:v('hp')})});
       const j=await r.json();sent=!!(j&&j.ok);id=j&&j.id||''}catch(e){}}
     btn.disabled=false;
-    const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(text+'\n'+t('الاسم: ','Name: ')+name+'\n'+t('الجوال: ','Mobile: ')+phone);
+    const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(text+'\n'+t('الاسم: ','Name: ')+name+'\n'+t('الجوال: ','Mobile: ')+qaPh(phone));
     out.textContent='';out.className='gf-out ok';
     out.append(el('span',null,sent?t('تم استلام طلبك'+(id?' برقم '+id:'')+'، وسنتواصل معك قريباً بإذن الله.','We received your request'+(id?' no. '+id:'')+' and will contact you shortly.')
       :t('جهّزنا رسالتك. اضغط الزر لإرسالها على واتساب.','Your message is ready. Tap the button to send it on WhatsApp.')));
