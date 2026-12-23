@@ -15,7 +15,7 @@ const W={
 'اليوم':'Today','المزيد':'More','لوحات المتابعة':'Dashboards',
 'المواد والأصناف':'Catalogue','المواد':'Catalogue','الأصناف والخدمات':'Items and services','الأقسام والمجموعات':'Categories and groups','السلال الجاهزة':'Ready baskets','تقارير المواد':'Catalogue reports',
 // header, tabs, sign-in
-'لوحة الإدارة | جاهز':'Admin panel | Jahiz','لوحة الإدارة':'Admin panel','أقسام لوحة الإدارة':'Admin panel sections',
+'تخطَّ إلى المحتوى الرئيسي':'Skip to main content','لوحة الإدارة | جاهز':'Admin panel | Jahiz','لوحة الإدارة':'Admin panel','أقسام لوحة الإدارة':'Admin panel sections',
 'لوحة المتابعة':'Dashboard','الطلبات':'Requests','العملاء':'Clients','المعاملات':'Transactions','المراسلات':'Messages','السجل':'Log','الموظفون':'Staff','حسابي':'My account','خروج':'Sign out',
 'دخول الإدارة والموظفين':'Manager and staff sign-in','اسم المستخدم':'Username','كلمة المرور':'Password','دخول':'Sign in','دخول العملاء':'Client sign-in',
 'غيّر بيانات الدخول':'Change your sign-in details','هذا أول دخول. لحماية بيانات العملاء اختر اسم مستخدم وكلمة مرور جديدين.':'This is the first sign-in. To protect client data, choose a new username and password.',

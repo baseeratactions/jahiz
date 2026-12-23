@@ -143,7 +143,7 @@ a{color:inherit}
 .bkt-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .bkt-per{background:var(--pri-soft);color:var(--pri);font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
 .bkt-off{background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
-.bkt details{font-size:14px}.bkt summary{cursor:pointer;color:var(--pri);font-weight:700}
+.bkt details{font-size:14px}.bkt summary{cursor:pointer;color:var(--pri);font-weight:700;padding-block:4px}
 .bkt ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
 .bkt li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:3px 0}.bkt li .num{color:var(--mute);white-space:nowrap}
 .bkt-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
