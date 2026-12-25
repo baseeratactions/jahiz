@@ -14,6 +14,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const L=(a,e)=>EN?e:a;
 const CUR=L('ر.ق','QAR');
 const PHONE_RE=/^(\+?974)?[3567]\d{7}$/;
+// توحيد رقم الجوال قبل التحقق: يُقبل الرقم الملصق أو المعبّأ تلقائياً بمسافات أو شرطات أو أقواس أو بالبادئة 00974
+const normPhone=v=>String(v||'').replace(/[\s\-().\u00a0]/g,'').replace(/^00/,'+');
 // a Qatari mobile shown as +974 0000 0000, kept left-to-right inside Arabic text
 const phShow=v=>{const d=String(v||'').replace(/\D/g,''),l=d.length===8||(d.length===11&&d.startsWith('974'))?d.slice(-8):'';return l?'\u2066+974 '+l.slice(0,4)+' '+l.slice(4)+'\u2069':String(v||'')};
 const AREAS=EN?['Doha','Al Rayyan','Lusail','Al Wakrah','Al Khor','Umm Salal','Al Daayen','Al Shamal','Al Sheehaniya']:['الدوحة','الريان','لوسيل','الوكرة','الخور','أم صلال','الظعاين','الشمال','الشحانية'];
@@ -278,7 +280,7 @@ function rescue(out,msg,form){let r=out.querySelector('.rescue');if(!r){r=docume
 const unrescue=out=>{const r=out.querySelector('.rescue');if(r)r.remove()};
 const oF=$('oForm');
 if(oF)oF.addEventListener('submit',async e=>{e.preventDefault();
-  const n=$('oName').value.trim(),ph=$('oPhone').value.replace(/\s/g,''),em=$('oMail').value.trim(),addr=$('oAddr').value.trim(),note=$('oNote').value.trim();
+  const n=$('oName').value.trim(),ph=normPhone($('oPhone').value),em=$('oMail').value.trim(),addr=$('oAddr').value.trim(),note=$('oNote').value.trim();
   const ok=[check('eName',!!n,T.eName),check('ePhone',PHONE_RE.test(ph),T.ePhone),check('eMail',!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em),T.eMail),
     check('eBasket',cart.size?total()>=MIN:!!note,cart.size?T.eMin(Math.ceil(MIN-total())):T.eBasket),check('eAddr',!!addr,T.eAddr),check('eOk',$('oOk').checked,T.eOk)].every(Boolean);
   if(!ok){focusFirstErr(oF);return}
@@ -312,7 +314,7 @@ if(cR){M.COMMISSION.forEach((r,i)=>{const o=document.createElement('option');o.v
   [cR,cA,cN].forEach(x=>x.addEventListener('input',calc));calc()}
 const pF=$('pForm');
 if(pF)pF.addEventListener('submit',async e=>{e.preventDefault();
-  const co=$('pCo').value.trim(),n=$('pName').value.trim(),ph=$('pPhone').value.replace(/\s/g,''),em=$('pMail').value.trim();
+  const co=$('pCo').value.trim(),n=$('pName').value.trim(),ph=normPhone($('pPhone').value),em=$('pMail').value.trim();
   const ok=[check('epCo',!!co,T.eCo),check('epName',!!n,T.eName),check('epPhone',PHONE_RE.test(ph),T.ePhone),check('epMail',!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em),T.eMail),check('epCat',!!pCat.value,T.eCat),check('epOk',$('pOk').checked,T.eOk)].every(Boolean);
   if(!ok){focusFirstErr(pF);return}
   const services=[L('طلب انضمام شريك معتمد','Partner application'),`${L('الشركة أو المتجر','Company or shop')}: ${co}`,`${L('المجال','Field')}: ${sel(pCat).replace(/^\S+\s/,'')} (${pCat.value})`,
