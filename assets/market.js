@@ -95,7 +95,7 @@ function picksList(){const pool=all.filter(s=>!s.bk&&s.d&&s.d.img&&s.p>0&&s.d.st
   return out}
 function pickCard(s){const q=cart.get(s.c)||0,sp=specs(s.d).slice(0,2);
   return `<article class="pick" data-c="${s.c}"><a class="pimg" href="#cat=${s.cat.code}" aria-label="${esc(catName(s.cat))}"><img src="${esc(imgSrc(s.d.img))}" alt="${esc(s.n)}" loading="lazy" width="120" height="120"></a>
-   <b>${esc(s.n)}</b>${sp.length?`<span class="spec">${sp.map(esc).join(' · ')}</span>`:''}
+   <b title="${esc(s.n)}">${esc(s.n)}</b>${sp.length?`<span class="spec">${sp.map(esc).join(' · ')}</span>`:''}
    <div class="pp"><span class="price"><span class="num">${fmt(s.p)}</span> <small>${CUR}</small></span>${q?qtyHTML(s,q):`<button type="button" class="add" data-add="${s.c}" aria-label="${esc(T.add+' '+s.n)}">${T.add}</button>`}</div></article>`}
 function picksHTML(){const list=picksList();if(list.length<4)return '';
   return `<section class="picks" aria-labelledby="pkH"><div class="kindh"><h3 id="pkH">${L('مختارات اليوم','Today’s picks')}</h3><span class="mute">${L('تتجدد كل يوم، من موردينا المعتمدين','Refreshed daily, from our accredited suppliers')}</span></div><div class="prail">${list.map(pickCard).join('')}</div></section>`}
