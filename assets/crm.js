@@ -19,7 +19,9 @@ const EN=window.CRM_LANG==='en',L=(a,e)=>EN?e:a;   // texts built in code; the s
 const ERR={no_permission:'ليست لديك صلاحية لهذا الإجراء. راجع المدير.',wrong_password:'اسم المستخدم أو كلمة المرور غير صحيحة.',rate_limited:'محاولات كثيرة، حاول بعد ساعة.',weak_password:'كلمة المرور 8 أحرف على الأقل.',bad_username:'اسم المستخدم غير صالح (3 أحرف على الأقل وبدون مسافات).',
   username_taken:'اسم المستخدم مستخدم من قبل.',must_change_both:'غيّر اسم المستخدم (ليس 123) وكلمة المرور معاً.',admin_only:'هذا الإجراء للمدير فقط.',last_admin:'لا يمكن إيقاف آخر مدير أو تحويله إلى موظف.',
   too_large:'الملف أكبر من 10 ميجابايت.',not_found:'غير موجود.',invalid:'بيانات غير مكتملة.',read_only:'لا يمكن تعديل هذا السجل مباشرة.',must_change:'غيّر بيانات الدخول أولاً.',period_locked:'هذه الفترة المالية مقفلة. لا يمكن التسجيل أو التعديل بتاريخ يقع فيها.',unbalanced:'القيد غير متوازن.'};
-const errText=e=>ERR[e]||e;
+// انقطاع الشبكة يظهر برسالة مفهومة بلغة الواجهة بدل نص المتصفح التقني (مثل Failed to fetch)
+const NET=/failed to fetch|networkerror|load failed|network request failed/i;
+const errText=e=>ERR[e]||(NET.test(String(e))?L('لا يصل الطلب إلى الخادم الآن. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.','The request cannot reach the server right now. Check your internet connection and try again.'):e);
 function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)}
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const days=s=>{if(!s)return null;const d=new Date(s);return isNaN(d)?null:Math.round((d-today())/864e5)};
@@ -324,7 +326,7 @@ async function loadRep(){const [from,to]=period();try{REP=await S.api('report',{
 function showRep(id){const x=REP.staff.find(y=>y.id===id);if(!x)return;repSel=id;$('repD').hidden=false;$('repDT').textContent=`${x.name||x.username}: ${REP.from}${REP.to!==REP.from?' إلى '+REP.to:''}${x.shiftStart?` · الدوام ${x.shiftStart}–${x.shiftEnd||''}`:''}`;
   $('repDays').innerHTML=table(['التاريخ','أول دخول','آخر خروج','مدة العمل','ملاحظات'],x.days.map(d=>`<tr><td class="num">${esc(dmy(d.date))}</td><td class="num ${d.late?'bad':''}">${esc(d.first)}</td><td class="num">${d.open?'<small class="mute">ما زال داخلاً</small>':esc(d.last)}</td><td class="num">${hm(d.minutes)}</td><td><small>${[d.late?'تأخر':'',d.early?'خرج مبكراً':'',d.sessions>1?d.sessions+' جلسات':''].filter(Boolean).join(' · ')}</small></td></tr>`));
   $('repLog').innerHTML=x.log.length?`<ul class="plain">${x.log.slice(0,80).map(l=>`<li><small class="mute num">${esc(dmy(l.created))}</small> ${esc(l.summary)}${l.clientId?' · '+link(l.clientId,cli(l.clientId).name||l.clientId):''}</li>`).join('')}</ul>`:'<p class="mute">لا توجد أعمال مسجلة في هذه الفترة.</p>';
-  $('repD').scrollIntoView({behavior:'smooth',block:'start'})}
+  $('repD').scrollIntoView({behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'),block:'start'})}
 $('repT1').onclick=e=>{const b=e.target.closest('[data-rep]');if(b)showRep(b.dataset.rep)};
 $('repGo').onclick=loadRep;
 $('repCsv').onclick=()=>{if(!REP)return;const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';

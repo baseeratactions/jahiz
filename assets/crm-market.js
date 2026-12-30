@@ -106,7 +106,9 @@ async function bulkPrice(){const r=filtered();if(!r.length)return;
   const pc=num(v);if(pc==null||pc<=-100||pc>500)return;r.forEach(x=>{x.i[3]=Math.max(0,Math.round(x.i[3]*(1+pc/100)*4)/4)});changed();drawItems();toast(L('عُدّلت الأسعار، راجعها ثم احفظ.','Prices changed; review them, then save.'))}
 
 // ---- the item dialog: every field of a product or a service ----
-function dlg(id,html){let d=$(id);if(!d){d=document.createElement('dialog');d.id=id;document.body.appendChild(d)}d.innerHTML=html;return d}
+// النافذة تأخذ اسمها المسموع من أول عنوان فيها (WCAG 4.1.2)
+function dlg(id,html){let d=$(id);if(!d){d=document.createElement('dialog');d.id=id;document.body.appendChild(d)}d.innerHTML=html;
+  const h=d.querySelector('h1,h2,h3');if(h){if(!h.id)h.id=id+'-t';d.setAttribute('aria-labelledby',h.id)}return d}
 const opt=(list,val)=>list.map(([k,n])=>`<option value="${esc(k)}" ${k===val?'selected':''}>${esc(n)}</option>`).join('');
 function nextCode(c){let n=0;c.items.forEach(i=>{const m=/-(\d+)$/.exec(i[0]);if(m)n=Math.max(n,+m[1])});const all=new Set(W.CATS.flatMap(x=>x.items.map(i=>i[0])));
   let k=n+1,code;do{code=c.code+'-'+String(k).padStart(2,'0');k++}while(all.has(code));return code}
