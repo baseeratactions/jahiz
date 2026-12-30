@@ -19,7 +19,8 @@ html,body{margin:0}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* تقليل الحركة (Reduced motion, WCAG 2.3.3): تتوقف الانتقالات والرسوم المتحركة لمن فعّل الخيار في جهازه */
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;overflow-x:hidden}
 [dir="rtl"] body,html[dir="rtl"] body{direction:rtl}
 .wrap{max-width:1120px;margin:0 auto;padding-inline:16px}
