@@ -38,7 +38,9 @@ function rowEl(r,i){const tr=document.createElement('tr');
   tr.append(cell('c','text',r.c,{maxlength:12,dir:'ltr',size:6,'aria-label':'الرمز'}),cell('n','text',r.n,{maxlength:200,'aria-label':'الخدمة'}),
     cell('q','number',r.q,{min:1,max:100000,'aria-label':'العدد'}),cell('p','number',r.p,{min:0,max:10000000,step:'any','aria-label':'الأتعاب للوحدة'}));
   const tot=document.createElement('td');tot.className='num';tot.textContent=fmt(r.q*r.p);
-  const del=document.createElement('td'),b=document.createElement('button');b.type='button';b.className='btn sm ghost';b.dataset.del=i;b.textContent=EN?'Remove':'حذف';del.appendChild(b);
+  const del=document.createElement('td'),b=document.createElement('button');b.type='button';b.className='btn sm ghost';b.dataset.del=i;b.textContent=EN?'Remove':'حذف';
+  // اسم مسموع يبدأ بالنص الظاهر ويذكر السطر المقصود، فلا تتشابه أزرار الحذف على قارئ الشاشة
+  b.setAttribute('aria-label',(EN?'Remove: ':'حذف: ')+(r.n||r.c||((EN?'row ':'السطر ')+(i+1))));del.appendChild(b);
   tr.append(tot,del);return tr}
 function drawRows(){const tb=$('rows');tb.textContent='';rows.forEach((r,i)=>tb.appendChild(rowEl(r,i)))}
 function total(){return rows.reduce((a,r)=>a+r.q*r.p,0)}
@@ -101,9 +103,11 @@ let pre=null;try{pre=localStorage.getItem('jahiz_lang_ui')}catch(e){}if(pre==='e
 
 f.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){const r=rows[+t.dataset.i];if(!r)return;
     r[t.dataset.k]=t.dataset.k==='q'?num(t.value,1,100000):t.dataset.k==='p'?num(t.value,0,10000000):str(t.value,t.dataset.k==='c'?12:200);
-    if(t.dataset.k==='c'||t.dataset.k==='n')r.en='';t.closest('tr').querySelector('.num').textContent=fmt(r.q*r.p)}
+    if(t.dataset.k==='c'||t.dataset.k==='n'){r.en='';const d=t.closest('tr').querySelector('[data-del]');if(d)d.setAttribute('aria-label',(EN?'Remove: ':'حذف: ')+(r.n||r.c||((EN?'row ':'السطر ')+(+t.dataset.i+1))))}t.closest('tr').querySelector('.num').textContent=fmt(r.q*r.p)}
   if(/^i(Items|Outlets|Price)$/.test(t.id))showCalc();render()});
-f.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){rows.splice(+b.dataset.del,1);drawRows();render()}});
+f.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){const i=+b.dataset.del;rows.splice(i,1);drawRows();render();
+  // بعد حذف السطر ينتقل التركيز إلى زر حذف السطر التالي أو السابق، أو إلى قائمة إضافة الخدمات إن فرغ الجدول، كي لا يضيع موضع المستخدم
+  const n=document.querySelector('[data-del="'+Math.min(i,rows.length-1)+'"]');(n||$('pick')).focus()}});
 $('pick').onchange=e=>{const s=SVC[e.target.value];if(s)addRow({c:s.c,n:s.n,en:s.en,q:1,p:s.p});e.target.value=''};
 $('addRow').onclick=()=>{rows.push({c:'',n:'',en:'',q:1,p:0});drawRows();render()};
 $('iAdd').onclick=()=>{const c=calcItems(),it=SVC[ITEM.code]||{},ot=SVC[ITEM.outletCode]||{};if(!c.n){toast(EN?'Enter the number of items':'أدخل عدد الأصناف');return}
